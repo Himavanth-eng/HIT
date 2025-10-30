@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administration | BHIT</title>
+  <link rel="stylesheet" href="/practico.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    .admin-section {
+      padding: 70px 10%;
+      background: linear-gradient(120deg, #f8faff, #eef3ff);
+      text-align: center;
+    }
+    .admin-section h2 {
+      color: #1f3b73;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+    }
+    .admin-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+    .admin-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      width: 280px;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .admin-card:hover {
+      transform: translateY(-8px);
+    }
+    .admin-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .admin-info {
+      padding: 20px;
+    }
+    .admin-info h5 {
+      font-size: 1.2rem;
+      color: #1f3b73;
+      margin-bottom: 5px;
+    }
+    .admin-info p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <%- include("includes/navbar") %>
+
+  <section class="admin-section">
+    <h2><i class="fa-solid fa-users-gear"></i> Administration</h2>
+    <div class="admin-cards">
+      <div class="admin-card">
+        <img src="/images/me.jpg" alt="Principal">
+        <div class="admin-info">
+          <h5>Dr. Himavanth S</h5>
+          <p>Principal & Founder Secretary</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <img src="/images/manp.jpg" alt="Vice Principal">
+        <div class="admin-info">
+          <h5>Dr. Peter Parker</h5>
+          <p>Vice-Principal</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <img src="/images/womenp.jpg" alt="Dean Academics">
+        <div class="admin-info">
+          <h5>Dr. Rachel David</h5>
+          <p>Dean - Academics</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <img src="/images/hkbi.webp" alt="HOD CSE">
+        <div class="admin-info">
+          <h5>Dr.Hemanth KB</h5>
+          <p>Registrar</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <img src="/images/shra.jpg" alt="HOD ECE">
+        <div class="admin-info">
+          <h5>Dr.Shradha </h5>
+          <p>Dean-Student affairs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include("includes/footer") %>
+</body>
+</html>

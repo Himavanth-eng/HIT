@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <%- include("includes/navbar") %>
+  <div class="d-flex justify-content-between mb-3">
+    <a href="/admin/dashboard" class="btn btn-outline-secondary btn-sm">↻ Refresh</a>
+  </div>
+
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Registered Students</h2>
+
+    <!-- Filter by Course -->
+    <form method="GET" action="/admin/dashboard" class="d-flex justify-content-center mb-4">
+      <select name="Course" class="form-select w-auto me-2">
+        <option value="All" <%= selectedCourse === "All" ? "selected" : "" %>>All Courses</option>
+        <option value="CSE" <%= selectedCourse === "CSE" ? "selected" : "" %>>CSE</option>
+        <option value="ISE" <%= selectedCourse === "ISE" ? "selected" : "" %>>Information Technology</option>
+        <option value="AI" <%= selectedCourse === "AI" ? "selected" : "" %>>AI</option>
+        <option value="DS" <%= selectedCourse === "DS" ? "selected" : "" %>>Data Science</option>
+        <option value="CYS" <%= selectedCourse === "CYS" ? "selected" : "" %>>Cyber Security</option>
+        <option value="EEE" <%= selectedCourse === "EEE" ? "selected" : "" %>>Electrical</option>
+        <option value="ECE" <%= selectedCourse === "ECE" ? "selected" : "" %>>Electronics</option>
+        <option value="CV" <%= selectedCourse === "CV" ? "selected" : "" %>>Civil</option>
+        <option value="ME" <%= selectedCourse === "ME" ? "selected" : "" %>>Mechanical</option>
+        <option value="BT" <%= selectedCourse === "BT" ? "selected" : "" %>>Biotechnology</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+
+    <!-- Students Table -->
+    <table class="table table-bordered table-striped text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Date of Birth</th>
+          <th>Course</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (students.length > 0) { %>
+          <% students.forEach((student, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= student.Username %></td>
+              <td><%= student.email %></td>
+              <td><%= student.DOB ? student.DOB.toISOString().split('T')[0] : '-' %></td>
+              <td><%= student.Course %></td>
+              <td>
+                <form action="/admin/delete/<%= student._id %>" method="POST" onsubmit="return confirm('Are you sure?')">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="5">No students found.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+
+    <div class="text-center">
+      <a href="/admin/logout" class="btn btn-danger mt-3">Logout</a>
+    </div>
+  </div>
+
+  <%- include("includes/footer") %>
+</body>
+</html>

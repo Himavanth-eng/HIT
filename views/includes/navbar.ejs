@@ -1,0 +1,162 @@
+<style>
+/* ===== NAVBAR STYLING ===== */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(90deg, #003366, #0056b3);
+  color: white;
+  padding: 15px 40px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-centre {
+  display: flex;
+  gap: 2rem;
+}
+.navbar-centre a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+  transition: 0.3s;
+}
+.navbar-centre a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width 0.3s;
+}
+.navbar-centre a:hover {
+  color: #ffb400;
+}
+.navbar-centre a:hover::after {
+  width: 100%;
+}
+
+.navbar-right {
+  display: flex;
+  gap: 1rem;
+  position: absolute;
+  right: 40px;
+}
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.register {
+  background: #ffb400;
+  color: #003366;
+}
+.register:hover {
+  background: #ffd84d;
+}
+.login {
+  background: white;
+  color: #003366;
+}
+.login:hover {
+  background: #e3e3e3;
+}
+.contact {
+  background: #003366;
+  color: white;
+  border: 1px solid #fff;
+}
+.contact:hover {
+  background: #0056b3;
+}
+
+/* ===== LOGO SECTION BELOW NAVBAR ===== */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+  padding: 30px 0 20px 0;
+  background-color: #f8f9fc;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo-section img {
+  height: 160px;     /* Larger logo */
+  width: 360px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #003366;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logo-section h1 {
+  color: #003366;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+    padding: 10px 20px;
+  }
+  .navbar-centre {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .navbar-right {
+    position: static;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .logo-section img {
+    height: 120px;
+    width: 120px;
+  }
+  .logo-section h1 {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+<!-- ===== NAVBAR HTML ===== -->
+<nav class="navbar">
+  <div class="navbar-centre">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/gallery">Gallery</a>
+    <a href="/events">Events</a>
+  </div>
+
+  <div class="navbar-right">
+    <a href="/register" class="btn register">Register</a>
+    <a href="/login" class="btn login">Login</a>
+    <a href="/admin" class="btn register">Admin</a>
+    <a href="#contact" class="btn contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== LOGO BELOW NAVBAR ===== -->
+<div class="logo-section">
+  <img src="/images/logo2.jpg" alt="HIT Logo">
+  <h1>Himavanth Institute of Technology</h1>
+</div>
+
+
+

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us | BHIT</title>
+  <link rel="stylesheet" href="/practico.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    .about-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 80px 10%;
+    }
+    .about-section img {
+      width: 45%;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .about-section img:hover {
+      transform: scale(1.05);
+    }
+    .about-text {
+      width: 50%;
+    }
+    .about-text h2 {
+      font-size: 2.3rem;
+      color: #1f3b73;
+      margin-bottom: 20px;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.8;
+    }
+    .vision-mission {
+      background: linear-gradient(120deg, #e3f2fd, #f9f9ff);
+      padding: 60px 10%;
+      display: flex;
+      gap: 50px;
+      justify-content: center;
+      text-align: center;
+    }
+    .vision-box {
+      flex: 1;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 40px;
+      transition: 0.3s ease;
+    }
+    .vision-box:hover {
+      transform: translateY(-8px);
+    }
+    .vision-box h3 {
+      color: #1f3b73;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <%- include("includes/navbar") %>
+
+  <section class="about-section">
+    <img src="/images/hlogo.jpg" alt="BHIT campus">
+    <div class="about-text">
+      <h2>Welcome to HIT</h2>
+      <p>HIT is a center of excellence fostering innovation, creativity, and leadership. We combine advanced technology with academic rigor to nurture world-class engineers.</p>
+      <p>Founded with a mission to create technically skilled and ethically strong professionals, HIT continues to shape the next generation of innovators.</p>
+    </div>
+  </section>
+
+  <section class="vision-mission">
+    <div class="vision-box">
+      <h3><i class="fa-solid fa-eye"></i> Our Vision</h3>
+      <p>To be a globally recognized institution that empowers students to drive innovation and solve real-world challenges.</p>
+    </div>
+    <div class="vision-box">
+      <h3><i class="fa-solid fa-bullseye"></i> Our Mission</h3>
+      <p>To educate, inspire, and enable students through experiential learning, research, and community collaboration.</p>
+    </div>
+  </section>
+
+  <%- include("includes/footer") %>
+</body>
+</html>

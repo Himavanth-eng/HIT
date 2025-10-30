@@ -1,0 +1,210 @@
+/* Global Styling */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #f7f9fc;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 220px;
+  height: 100%;
+  background: linear-gradient(180deg, #003366, #001a33);
+  padding-top: 60px;
+  transition: left 0.4s ease;
+  z-index: 1000;
+}
+.sidebar a {
+  display: block;
+  padding: 15px 20px;
+  text-decoration: none;
+  color: #ccc;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.sidebar a:hover {
+  background-color: rgba(255,255,255,0.1);
+  color: white;
+  transform: translateX(5px);
+}
+#sidebar-toggle:checked ~ .sidebar {
+  left: 0;
+}
+
+/* Hamburger Icon */
+.hamburger {
+  font-size: 28px;
+  cursor: pointer;
+  padding: 10px 15px;
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 1001;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/placed.jpg') center/cover no-repeat;
+  text-align: center;
+  padding: 120px 20px;
+  color: white;
+  border-radius: 0 0 25px 25px;
+}
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+.hero p {
+  font-size: 1.25rem;
+  margin-bottom: 25px;
+  color: #e6e6e6;
+}
+.btn-primary {
+  background: #007bff;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  background: #0056b3;
+}
+
+/* Company Logos */
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin: 2rem 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+.company p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+}
+.company p:hover {
+  color: #007bff;
+  transform: scale(1.05);
+}
+
+/* Faculty Section */
+.faculty {
+  text-align: center;
+  padding: 50px 20px;
+}
+.faculty-heading {
+  color: #003366;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+.divphotos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.teacher-box {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: 0.4s ease;
+  padding: 20px;
+  width: 230px;
+}
+.teacher-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.teachers {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+}
+.teacher-name {
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+  color: #003366;
+  font-weight: 600;
+}
+.teacher-role {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Form Section */
+.form {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  padding: 60px 20px;
+  color: white;
+  text-align: center;
+  border-radius: 50px 50px 0 0;
+  clip-path: polygon(0 10%, 100% 0, 100% 100%, 0% 100%);
+}
+.inp {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 25px;
+  display: inline-block;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+.enter {
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  outline: none;
+}
+.butn {
+  background-color: #fff;
+  color: #0072ff;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 30px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.butn:hover {
+  background: #e3e3e3;
+  transform: scale(1.05);
+}
+
+/* Footer */
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.2rem; }
+  .faculty-heading { font-size: 1.5rem; }
+  .inp { width: 90%; }
+}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | HIT College</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e6f0ff, #ffffff);
+      color: #003366;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 700;
+      color: #003366;
+      margin: 30px 0;
+      position: relative;
+    }
+
+    h1::after {
+      content: "";
+      width: 100px;
+      height: 4px;
+      background: #ffb400;
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== PROFILE CARD ===== */
+    .profile-card {
+      max-width: 700px;
+      margin: 0 auto 50px auto;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      padding: 40px;
+      text-align: center;
+      animation: fadeUp 0.8s ease;
+    }
+
+    .profile-card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #003366;
+      margin-bottom: 20px;
+    }
+
+    .profile-card p {
+      font-size: 1rem;
+      margin: 8px 0;
+      color: #333;
+    }
+
+    .profile-card strong {
+      color: #003366;
+    }
+
+    .logout-btn {
+      margin-top: 25px;
+      padding: 10px 30px;
+      border: none;
+      background: #ff4d4d;
+      color: white;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: #d92626;
+      transform: scale(1.05);
+    }
+
+    /* ===== DASHBOARD GRID ===== */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 0 50px 50px 50px;
+      justify-items: center;
+    }
+
+    .card {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 30px 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, #ffb400, #003366);
+      transition: all 0.6s ease;
+      opacity: 0.15;
+    }
+
+    .card:hover::before {
+      top: 0;
+      opacity: 0.3;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .card i {
+      font-size: 2.8rem;
+      color: #003366;
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover i {
+      color: #ffb400;
+      transform: scale(1.2);
+    }
+
+    .card h5 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #003366;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #333;
+      margin-bottom: 0;
+    }
+
+    .btn-custom {
+      margin-top: 15px;
+      background: #003366;
+      color: #fff;
+      border-radius: 25px;
+      padding: 8px 20px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .btn-custom:hover {
+      background: #ffb400;
+      color: #003366;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        padding: 0 20px 40px 20px;
+      }
+      .profile-card {
+        margin: 20px;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <%- include("includes/navbar") %>
+
+  <h1>Student Dashboard</h1>
+
+  <!-- ===== PROFILE DISPLAY SECTION ===== -->
+  <div class="profile-card">
+    <h3><i class="fa-solid fa-user-graduate"></i> Student Profile</h3>
+    <p><strong>Name:</strong> <%= user.name %></p>
+    <p><strong>Email:</strong> <%= user.email %></p>
+    <p><strong>Course:</strong> <%= user.Course %></p>
+    <p><strong>Student ID:</strong> HIT2025-<%= user._id ? user._id.slice(-4) : "XXXX" %></p>
+
+    <form id="logoutForm" action="/logout" method="POST">
+      <button type="submit" class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </form>
+  </div>
+
+  <!-- ===== DASHBOARD FEATURES ===== -->
+  <div class="dashboard">
+    <div class="card fade-up">
+      <i class="fa-solid fa-book-open"></i>
+      <h5>Courses</h5>
+      <p>Explore enrolled courses and materials.</p>
+      <a href="/courses" class="btn btn-custom">View</a>
+    </div>
+
+    <div class="card fade-up" style="animation-delay:0.1s">
+      <i class="fa-solid fa-briefcase"></i>
+      <h5>Placements</h5>
+      <p>Check top companies and drives.</p>
+      <a href="/placements" class="btn btn-custom">View</a>
+    </div>
+
+    <div class="card fade-up" style="animation-delay:0.2s">
+      <i class="fa-solid fa-calendar-days"></i>
+      <h5>Events</h5>
+      <p>Stay updated with campus activities.</p>
+      <a href="/events" class="btn btn-custom">Explore</a>
+    </div>
+
+    <div class="card fade-up" style="animation-delay:0.3s">
+      <i class="fa-solid fa-envelope"></i>
+      <h5>Notifications</h5>
+      <p>View latest announcements.</p>
+      <a href="/notifications" class="btn btn-custom">Check</a>
+    </div>
+  </div>
+
+  <%- include("includes/footer") %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Success message after logout -->
+  <script>
+    document.getElementById("logoutForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      fetch("/logout", { method: "POST" })
+        .then(() => {
+          alert("✅ You have logged out successfully!");
+          window.location.href = "/login";
+        })
+        .catch(() => alert("Logout failed. Please try again."));
+    });
+  </script>
+</body>
+</html>
+
+
+
+

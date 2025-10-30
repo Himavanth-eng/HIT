@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | BHIT</title>
+  <link rel="stylesheet" href="/practico.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    .events {
+      padding: 60px 8%;
+      background: linear-gradient(120deg, #e3f2fd, #f9f9ff);
+    }
+    .events h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #1f3b73;
+      margin-bottom: 40px;
+    }
+    .event-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+    .event-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-8px);
+    }
+    .event-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .event-card .content {
+      padding: 20px;
+    }
+    .event-card h5 {
+      color: #1f3b73;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .event-card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <%- include("includes/navbar") %>
+
+
+  <section class="events">
+    <h2>BHIT Campus Events</h2>
+    <div class="event-cards">
+      <div class="event-card">
+        <img src="/images/event1.jpg" alt="Tech Fest">
+        <div class="content">
+          <h5><i class="fa-solid fa-laptop-code"></i> TechFest 2025</h5>
+          <p>An innovation-packed annual event where students showcase their tech projects and creativity.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="/images/event2.jpg" alt="Hackathon">
+        <div class="content">
+          <h5><i class="fa-solid fa-code"></i> National Hackathon</h5>
+          <p>48-hour coding marathon bringing together programmers and problem solvers nationwide.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="/images/event3.jpg" alt="Cultural Fest">
+        <div class="content">
+          <h5><i class="fa-solid fa-music"></i> Cultural Fest</h5>
+          <p>A vibrant mix of music, dance, and art — celebrating student talent and diversity at BHIT.</p>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <img src="/images/event4.jpg" alt="Hackathon">
+        <div class="content">
+          <h5><i class="fa-solid fa-code"></i> Robotics Fest</h5>
+          <p>Robotics fest where students show their robo skills and exhibhit them</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include("includes/footer") %>
+</body>
+</html>

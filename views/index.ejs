@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HIT</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/practico.css" />
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <input type="checkbox" id="sidebar-toggle" hidden>
+  <label for="sidebar-toggle" class="hamburger">&#9776;</label>
+  <div class="sidebar">
+    <a href="/administration"><i class="fa-solid fa-building-columns"></i> Administration</a>
+    <a href="/about"><i class="fa-solid fa-school"></i> About College</a>
+    <a href="/courses"><i class="fa-solid fa-book-open"></i> Courses</a>
+    <a href="/gallery"><i class="fa-solid fa-image"></i> Gallery</a> 
+    <a href="/placements"><i class="fa-solid fa-briefcase"></i> Placement</a>
+  </div>
+
+  <!-- Navbar -->
+  <%- include("includes/navbar") %>
+
+  <div class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content" data-aos="fade-up">
+        <h1>Engineering Your Future 🚀</h1>
+        <p>Where Technology Meets Creativity</p>
+        <a href="/courses" class="btn-primary">Explore Courses</a>
+      </div>
+    </section>
+
+    <!-- Recruiters Section -->
+    <div class="company" data-aos="fade-up" data-aos-delay="100">
+      <h3 id="rec" data-aos="fade-up">Our Recruiting Partners</h3>
+      <p><i class="fa-brands fa-google"></i> Google</p>
+      <p><i class="fa-brands fa-microsoft"></i> Microsoft</p>
+      <p><i class="fa-brands fa-amazon"></i> Amazon</p>
+      <p><i class="fa-brands fa-apple"></i> Apple</p>
+    </div>
+
+    <!-- Faculty Section -->
+    <section class="faculty" data-aos="fade-up">
+      <h3 class="faculty-heading">Our Leadership</h3>
+      <div class="divphotos">
+        <div class="teacher-box">
+          <img src="/images/me.jpg" class="teachers" alt="Dr. Himavanth S">
+          <h4 class="teacher-name">Dr. Himavanth S</h4>
+          <p class="teacher-role">Founder Secretary <br> Principal</p>
+        </div>
+        <div class="teacher-box">
+          <img src="/images/manp.jpg" class="teachers" alt="Dr. Peter Parker">
+          <h4 class="teacher-name">Dr. Peter Parker</h4>
+          <p class="teacher-role">Vice-Principal</p>
+        </div>
+        <div class="teacher-box">
+          <img src="/images/womenp.jpg" class="teachers" alt="Dr. Rachel David">
+          <h4 class="teacher-name">Dr. Rachel David</h4>
+          <p class="teacher-role">Dean - Academics</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="form" data-aos="fade-up">
+      <div class="inp">
+        <h3>Register Now</h3>
+        <form action="/register" method="POST">
+          <input class="enter" name="Username" type="text" placeholder="Enter your name" required>
+          <input class="enter" name="email" type="email" placeholder="Enter your email" required>
+          <input class="enter" name="Course" type="text" placeholder="Enter your course" required>
+          <button class="butn">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <%- include("includes/footer") %>
+  </div>
+
+  <!-- Animation Script -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
+
+
+
+
+     

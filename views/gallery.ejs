@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | BHIT</title>
+  <link rel="stylesheet" href="/practico.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9f9ff;
+      margin: 0;
+    }
+
+    .gallery-section {
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .gallery-section h2 {
+      font-size: 2rem;
+      color: #1f3b73;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #1f3b73, #3a6fca);
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Filter Buttons */
+    .gallery-filters {
+      margin-bottom: 30px;
+    }
+    .gallery-filters button {
+      padding: 8px 18px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      background-color: #1f3b73;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .gallery-filters button.active,
+    .gallery-filters button:hover {
+      background-color: #3a6fca;
+    }
+
+    /* Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-section {
+        padding: 40px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <%- include("includes/navbar") %>
+
+  <section class="gallery-section">
+    <h2><i class="fa-solid fa-camera"></i> Campus Gallery</h2>
+
+    <!-- Filters -->
+    <div class="gallery-filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="infrastructure">Infrastructure</button>
+      <button data-filter="labs">Labs & Projects</button>
+      <button data-filter="events">Events</button>
+      <button data-filter="achievements">Achievements</button>
+    </div>
+
+    <!-- Grid Images -->
+    <div class="gallery-grid">
+      <!-- Infrastructure -->
+      <img src="images/campus.jpg" alt="Campus Building" data-category="infrastructure">
+      <img src="/images/lib.jpg" alt="Library" data-category="infrastructure">
+
+      <!-- Labs & Projects -->
+      <img src="/images/lab1.jpeg" alt="Robotics Lab" data-category="labs">
+      <img src="/images/complab.jpg" alt="CSE Lab" data-category="labs">
+
+      <!-- Events -->
+      <img src="/images/fest.jpg" alt="Tech Fest" data-category="events">
+      <img src="/images/workshop.jpg" alt="Workshop" data-category="events">
+
+      <!-- Achievements -->
+      <img src="/images/awards1.jpg" alt="Project Award" data-category="achievements">
+      <img src="/images/placed.jpg" alt="Science Exhibition" data-category="achievements">
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="Expanded Image">
+  </div>
+
+  <%- include("includes/footer") %>
+
+  <!-- JS for Filter & Lightbox -->
+  <script>
+    const filterBtns = document.querySelectorAll('.gallery-filters button');
+    const images = document.querySelectorAll('.gallery-grid img');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Set active button
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        images.forEach(img => {
+          if(filter === 'all' || img.dataset.category === filter){
+            img.style.display = 'block';
+          } else {
+            img.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = lightbox.querySelector('img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        lbImage.src = img.src;
+        lightbox.classList.add('active');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
+
